@@ -94,12 +94,12 @@ export default function Home() {
           <div className="write-view fade-in">
             {!saved ? <>
               <button className="back-button" onClick={() => { resetWriter(); setMode("home"); }}>← 홈으로</button>
-              <div className="write-heading"><span className="mini-dochi">●</span><div><p>오늘은 어떤가요?</p><h2>하나만 골라도 충분해요.</h2></div></div>
-              <section className="input-section"><label>감정 <small>선택</small></label><p className="input-hint">지금 가장 가까운 마음 하나를 골라주세요.</p><div className="emotion-grid">{emotions.map((emotion) => <button key={emotion.label} className={`emotion-chip ${emotion.color} ${selectedEmotion?.label === emotion.label ? "selected" : ""}`} onClick={() => setSelectedEmotion(emotion)}><span>{emotion.face}</span>{emotion.label}</button>)}</div></section>
+              <div className="write-heading"><span className="mini-dochi"><img src="/illustrations/hedgehog-icon.svg" alt="" /></span><div><p>오늘은 어떤가요?</p><h2>하나만 골라도 충분해요.</h2></div></div>
+              <section className="input-section"><label>감정 <small>선택</small></label><p className="input-hint">지금 가장 가까운 마음 하나를 골라주세요.</p><div className="emotion-grid">{emotions.map((emotion) => <button key={emotion.label} className={`emotion-chip ${emotion.color} ${selectedEmotion?.label === emotion.label ? "selected" : ""}`} onClick={() => setSelectedEmotion(emotion)}><img src="/illustrations/hedgehog-icon.svg" alt="" />{emotion.label}</button>)}</div></section>
               <section className="input-section"><label>강도 <small>선택</small></label><div className="intensity-row">{[1, 2, 3, 4, 5].map((level) => <button key={level} className={intensity === level ? "selected" : ""} onClick={() => setIntensity(level)}><i style={{ width: `${28 + level * 8}px`, height: `${28 + level * 8}px` }} />{level}</button>)}</div></section>
               <section className="input-section"><label htmlFor="memo">메모 <small>선택</small></label><textarea id="memo" value={memo} onChange={(event) => setMemo(event.target.value)} placeholder="오늘의 한 단어 또는 짧은 문장" maxLength={240} /></section>
               <button className={`primary-button save-button ${!canSave ? "disabled" : ""}`} onClick={saveEntry}>이대로 남기기 <span>→</span></button>
-            </> : <div className="saved-state"><div className="saved-illustration"><div className="saved-dochi">•　•<small>ᴗ</small></div><div className="saved-stone">•‿•</div></div><p>오늘의 흔적을 남겼어요.</p><h2>지금은 더 하지 않아도 괜찮아요.</h2><button className="secondary-button" onClick={() => { resetWriter(); setMode("home"); }}>홈으로 돌아가기</button></div>}
+            </> : <div className="saved-state"><div className="saved-illustration"><div className="saved-dochi"><img src="/illustrations/hedgehog-icon.svg" alt="" /></div><div className="saved-stone">•‿•</div></div><p>오늘의 흔적을 남겼어요.</p><h2>지금은 더 하지 않아도 괜찮아요.</h2><button className="secondary-button" onClick={() => { resetWriter(); setMode("home"); }}>홈으로 돌아가기</button></div>}
           </div>
         )}
 
