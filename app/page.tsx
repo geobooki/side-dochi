@@ -36,10 +36,10 @@ const sampleEntries: Entry[] = [
 ];
 
 const stoneSpots: StoneSpot[] = [
-  { left: "54%", bottom: "23%", size: 0.62, rotate: -8 },
-  { left: "67%", bottom: "18%", size: 0.48, rotate: 9 },
-  { left: "40%", bottom: "16%", size: 0.42, rotate: -14 },
-  { left: "78%", bottom: "13%", size: 0.34, rotate: 6 },
+  { left: "57%", bottom: "18%", size: 0.72, rotate: -8 },
+  { left: "69%", bottom: "14%", size: 0.56, rotate: 9 },
+  { left: "43%", bottom: "11%", size: 0.5, rotate: -14 },
+  { left: "80%", bottom: "9%", size: 0.42, rotate: 6 },
 ];
 
 function formatDate(date: string) {
@@ -127,8 +127,8 @@ export default function Home() {
             {!saved ? <>
               <button className="back-button" onClick={() => { resetWriter(); setMode("home"); }}>← 홈으로</button>
               <div className="write-heading"><span className="mini-dochi"><img src="/illustrations/hedgehog-character.png" alt="" /></span><div><p>오늘은 어떤가요?</p><h2>하나만 골라도 충분해요.</h2></div></div>
-              <section className="input-section"><label>감정 <small>선택</small></label><p className="input-hint">지금 가장 가까운 마음 하나를 골라주세요.</p><div className="emotion-grid">{emotions.map((emotion) => <button key={emotion.label} className={`emotion-chip ${emotion.color} ${selectedEmotion?.label === emotion.label ? "selected" : ""}`} onClick={() => setSelectedEmotion(emotion)}><img src="/illustrations/hedgehog-character.png" alt="" />{emotion.label}</button>)}</div></section>
-              <section className="input-section"><label>강도 <small>선택</small></label><div className="intensity-row">{[1, 2, 3, 4, 5].map((level) => <button key={level} className={intensity === level ? "selected" : ""} onClick={() => setIntensity(level)}><i style={{ width: `${28 + level * 8}px`, height: `${28 + level * 8}px` }} />{level}</button>)}</div></section>
+              <section className="input-section"><label htmlFor="emotion-select">감정 <small>선택</small></label><p className="input-hint">지금 가장 가까운 마음 하나를 골라주세요.</p><div className="emotion-select-wrap"><span className="emotion-select-face" aria-hidden="true">{selectedEmotion?.face ?? "·  ·"}</span><select id="emotion-select" value={selectedEmotion?.label ?? ""} onChange={(event) => setSelectedEmotion(emotions.find((emotion) => emotion.label === event.target.value))}><option value="">지금 마음을 골라주세요</option>{emotions.map((emotion) => <option key={emotion.label} value={emotion.label}>{emotion.face}  {emotion.label}</option>)}</select></div></section>
+              <section className="input-section"><label>강도 <small>선택</small></label><div className="intensity-scroll" role="group" aria-label="감정 강도 선택">{[1, 2, 3, 4, 5].map((level) => <button key={level} className={intensity === level ? "selected" : ""} onClick={() => setIntensity(level)} aria-label={`강도 ${level}`}><i style={{ width: `${24 + level * 5}px`, height: `${24 + level * 5}px` }} />{level}</button>)}</div></section>
               <section className="input-section"><label htmlFor="memo">메모 <small>선택</small></label><textarea id="memo" value={memo} onChange={(event) => setMemo(event.target.value)} placeholder="오늘의 한 단어 또는 짧은 문장" maxLength={240} /></section>
               <button className={`primary-button save-button ${!canSave ? "disabled" : ""}`} onClick={saveEntry}>이대로 남기기 <span>→</span></button>
             </> : <div className="saved-state"><div className="saved-illustration"><div className="saved-dochi"><img src="/illustrations/hedgehog-character.png" alt="" /></div><div className="saved-stone"><img src="/illustrations/stone-character.png" alt="" /></div></div><p>오늘의 흔적을 남겼어요.</p><h2>지금은 더 하지 않아도 괜찮아요.</h2><button className="secondary-button" onClick={() => { resetWriter(); setMode("home"); }}>홈으로 돌아가기</button></div>}
