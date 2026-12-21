@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import type { CSSProperties } from "react";
 
 type Emotion = { label: string; face: string; color: string };
 type Entry = { id: number; createdAt: string; emotion?: string; intensity?: number; memo?: string };
+type StoneSpot = { left: string; bottom: string; size: number; rotate: number };
 
 const emotions: Emotion[] = [
   { label: "우울해요", face: "﹏﹏", color: "tone-clay" },
@@ -33,6 +35,13 @@ const sampleEntries: Entry[] = [
   { id: 2, createdAt: "2026-12-12", emotion: "조용해요", memo: "창문을 열어두었다." },
 ];
 
+const stoneSpots: StoneSpot[] = [
+  { left: "54%", bottom: "23%", size: 0.62, rotate: -8 },
+  { left: "67%", bottom: "18%", size: 0.48, rotate: 9 },
+  { left: "40%", bottom: "16%", size: 0.42, rotate: -14 },
+  { left: "78%", bottom: "13%", size: 0.34, rotate: 6 },
+];
+
 function formatDate(date: string) {
   return new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", weekday: "short" }).format(new Date(`${date}T12:00:00`));
 }
@@ -44,6 +53,9 @@ export default function Home() {
   const [intensity, setIntensity] = useState<number>();
   const [memo, setMemo] = useState("");
   const [saved, setSaved] = useState(false);
+  const [stones, setStones] = useState<number[]>([]);
+  const [activeStone, setActiveStone] = useState<number | null>(null);
+  const [hedgehogMessage, setHedgehogMessage] = useState("도치와 돌이 조용히 곁에 있어요.");
 
   useEffect(() => {
     const savedEntries = window.localStorage.getItem("dochigyeot-entries");
@@ -68,6 +80,18 @@ export default function Home() {
     setSaved(false);
   }
 
+  function addStone() {
+    if (stones.length >= stoneSpots.length) return;
+    setStones((current) => [...current, current.length]);
+    setHedgehogMessage("돌 하나가 더 곁에 놓였어요.");
+  }
+
+  function touchStone(index: number) {
+    setActiveStone(index);
+    setHedgehogMessage(index % 2 === 0 ? "도치가 돌을 살짝 바라봐요." : "돌이 따뜻해졌어요.");
+    window.setTimeout(() => setActiveStone(null), 700);
+  }
+
   return (
     <main className="app-shell">
       <div className="ambient ambient-left" />
@@ -84,7 +108,15 @@ export default function Home() {
           <div className="home-view fade-in">
             <div className="greeting"><span>{today}</span><span className="tiny-spark">✦</span></div>
             <div className="hero-copy"><p>오늘의 흔적을</p><h1>하나만 남겨볼까요?</h1></div>
-            <div className="scene"><img src="/illustrations/dochigyeot-scene.svg" alt="따뜻한 방에서 돌 옆에 앉아있는 작은 고슴도치" /></div>
+            <div className="scene interactive-scene" onClick={() => setHedgehogMessage("오늘도 여기서 잠깐 쉬어가요.")}>
+              <img className="main-scene-image" src="/illustrations/dochigyeot-main.png" alt="색연필로 그린 따뜻한 방과 작은 고슴도치" />
+              {stones.map((stoneIndex) => {
+                const spot = stoneSpots[stoneIndex];
+                return <button key={stoneIndex} className={`scene-stone ${activeStone === stoneIndex ? "is-petted" : ""}`} style={{ left: spot.left, bottom: spot.bottom, "--stone-scale": spot.size, "--stone-rotate": `${spot.rotate}deg` } as CSSProperties} onClick={(event) => { event.stopPropagation(); touchStone(stoneIndex); }} aria-label={`${stoneIndex + 1}번째 돌 만져보기`}><img src="/illustrations/stone-character.png" alt="" /></button>;
+              })}
+            </div>
+            <div className="scene-actions"><button className="stone-button" onClick={addStone} disabled={stones.length >= stoneSpots.length}>돌 하나 더 놓기 <span>＋</span></button><span className="stone-count">{stones.length} / {stoneSpots.length}</span></div>
+            <p className="scene-note">{hedgehogMessage}</p>
             <button className="primary-button" onClick={() => setMode("write")}>기록 남기기 <span>→</span></button>
             <p className="quiet-note">길게 쓰지 않아도 괜찮아요.</p>
           </div>
@@ -94,12 +126,12 @@ export default function Home() {
           <div className="write-view fade-in">
             {!saved ? <>
               <button className="back-button" onClick={() => { resetWriter(); setMode("home"); }}>← 홈으로</button>
-              <div className="write-heading"><span className="mini-dochi"><img src="/illustrations/hedgehog-icon.svg" alt="" /></span><div><p>오늘은 어떤가요?</p><h2>하나만 골라도 충분해요.</h2></div></div>
-              <section className="input-section"><label>감정 <small>선택</small></label><p className="input-hint">지금 가장 가까운 마음 하나를 골라주세요.</p><div className="emotion-grid">{emotions.map((emotion) => <button key={emotion.label} className={`emotion-chip ${emotion.color} ${selectedEmotion?.label === emotion.label ? "selected" : ""}`} onClick={() => setSelectedEmotion(emotion)}><img src="/illustrations/hedgehog-icon.svg" alt="" />{emotion.label}</button>)}</div></section>
+              <div className="write-heading"><span className="mini-dochi"><img src="/illustrations/hedgehog-character.png" alt="" /></span><div><p>오늘은 어떤가요?</p><h2>하나만 골라도 충분해요.</h2></div></div>
+              <section className="input-section"><label>감정 <small>선택</small></label><p className="input-hint">지금 가장 가까운 마음 하나를 골라주세요.</p><div className="emotion-grid">{emotions.map((emotion) => <button key={emotion.label} className={`emotion-chip ${emotion.color} ${selectedEmotion?.label === emotion.label ? "selected" : ""}`} onClick={() => setSelectedEmotion(emotion)}><img src="/illustrations/hedgehog-character.png" alt="" />{emotion.label}</button>)}</div></section>
               <section className="input-section"><label>강도 <small>선택</small></label><div className="intensity-row">{[1, 2, 3, 4, 5].map((level) => <button key={level} className={intensity === level ? "selected" : ""} onClick={() => setIntensity(level)}><i style={{ width: `${28 + level * 8}px`, height: `${28 + level * 8}px` }} />{level}</button>)}</div></section>
               <section className="input-section"><label htmlFor="memo">메모 <small>선택</small></label><textarea id="memo" value={memo} onChange={(event) => setMemo(event.target.value)} placeholder="오늘의 한 단어 또는 짧은 문장" maxLength={240} /></section>
               <button className={`primary-button save-button ${!canSave ? "disabled" : ""}`} onClick={saveEntry}>이대로 남기기 <span>→</span></button>
-            </> : <div className="saved-state"><div className="saved-illustration"><div className="saved-dochi"><img src="/illustrations/hedgehog-icon.svg" alt="" /></div><div className="saved-stone">•‿•</div></div><p>오늘의 흔적을 남겼어요.</p><h2>지금은 더 하지 않아도 괜찮아요.</h2><button className="secondary-button" onClick={() => { resetWriter(); setMode("home"); }}>홈으로 돌아가기</button></div>}
+            </> : <div className="saved-state"><div className="saved-illustration"><div className="saved-dochi"><img src="/illustrations/hedgehog-character.png" alt="" /></div><div className="saved-stone"><img src="/illustrations/stone-character.png" alt="" /></div></div><p>오늘의 흔적을 남겼어요.</p><h2>지금은 더 하지 않아도 괜찮아요.</h2><button className="secondary-button" onClick={() => { resetWriter(); setMode("home"); }}>홈으로 돌아가기</button></div>}
           </div>
         )}
 
