@@ -84,13 +84,7 @@ export default function Home() {
           <div className="home-view fade-in">
             <div className="greeting"><span>{today}</span><span className="tiny-spark">✦</span></div>
             <div className="hero-copy"><p>오늘의 흔적을</p><h1>하나만 남겨볼까요?</h1></div>
-            <div className="scene" aria-label="돌 옆에 앉아있는 작은 고슴도치">
-              <div className="window-light" />
-              <div className="leaf leaf-one" /><div className="leaf leaf-two" />
-              <div className="rug" />
-              <div className="hedgehog" aria-hidden="true"><span className="spines" /><span className="hedgehog-face" /><span className="ear ear-left" /><span className="ear ear-right" /><span className="eye eye-left" /><span className="eye eye-right" /><span className="nose" /><span className="mouth" /><span className="paw paw-left" /><span className="paw paw-right" /></div>
-              <div className="stone"><span>•‿•</span></div>
-            </div>
+            <div className="scene"><img src="/illustrations/dochigyeot-scene.svg" alt="따뜻한 방에서 돌 옆에 앉아있는 작은 고슴도치" /></div>
             <button className="primary-button" onClick={() => setMode("write")}>기록 남기기 <span>→</span></button>
             <p className="quiet-note">길게 쓰지 않아도 괜찮아요.</p>
           </div>
