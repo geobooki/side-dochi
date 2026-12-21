@@ -6,12 +6,26 @@ type Emotion = { label: string; face: string; color: string };
 type Entry = { id: number; createdAt: string; emotion?: string; intensity?: number; memo?: string };
 
 const emotions: Emotion[] = [
-  { label: "우울해요", face: "◡̸̈", color: "clay" },
-  { label: "불안해요", face: "•́ ₃ •̀", color: "sand" },
-  { label: "무기력해요", face: "－ －", color: "stone" },
-  { label: "지쳤어요", face: "ᴗ ᴗ", color: "moss" },
-  { label: "조용해요", face: "•  •", color: "cream" },
-  { label: "조금 나아졌어요", face: "⌒ ⌒", color: "apricot" },
+  { label: "우울해요", face: "﹏﹏", color: "tone-clay" },
+  { label: "불안해요", face: "•́ ₃ •̀", color: "tone-sand" },
+  { label: "무기력해요", face: "－ －", color: "tone-stone" },
+  { label: "지쳤어요", face: "ᴗ ᴗ", color: "tone-moss" },
+  { label: "외로워요", face: "·  ·", color: "tone-blue" },
+  { label: "답답해요", face: "╥﹏╥", color: "tone-lilac" },
+  { label: "화가 나요", face: "•̀ᴗ•́", color: "tone-rose" },
+  { label: "서운해요", face: "˘̩̩̩ε˘̩̩̩", color: "tone-peach" },
+  { label: "멍해요", face: "•  •", color: "tone-cream" },
+  { label: "복잡해요", face: "×  ×", color: "tone-olive" },
+  { label: "편안해요", face: "⌒  ⌒", color: "tone-apricot" },
+  { label: "조용해요", face: "˘  ˘", color: "tone-beige" },
+  { label: "조금 나아졌어요", face: "⌒ᴗ⌒", color: "tone-coral" },
+  { label: "행복해요", face: "•ᴗ•", color: "tone-yellow" },
+  { label: "감사해요", face: "˶ᵔ ᵕ ᵔ˶", color: "tone-green" },
+  { label: "기대돼요", face: "✦  ✦", color: "tone-sky" },
+  { label: "뿌듯해요", face: "˶•̀ ᴗ •́˶", color: "tone-orange" },
+  { label: "사랑스러워요", face: "♡  ♡", color: "tone-pink" },
+  { label: "모르겠어요", face: "?  ?", color: "tone-gray" },
+  { label: "아무 느낌 없어요", face: "－ －", color: "tone-neutral" },
 ];
 
 const sampleEntries: Entry[] = [
@@ -74,7 +88,7 @@ export default function Home() {
               <div className="window-light" />
               <div className="leaf leaf-one" /><div className="leaf leaf-two" />
               <div className="rug" />
-              <div className="hedgehog"><span className="spines" /><span className="ear" /><span className="face">•　•<small>ᴗ</small></span><span className="paw paw-left" /><span className="paw paw-right" /></div>
+              <div className="hedgehog" aria-hidden="true"><span className="spines" /><span className="hedgehog-face" /><span className="ear ear-left" /><span className="ear ear-right" /><span className="eye eye-left" /><span className="eye eye-right" /><span className="nose" /><span className="mouth" /><span className="paw paw-left" /><span className="paw paw-right" /></div>
               <div className="stone"><span>•‿•</span></div>
             </div>
             <button className="primary-button" onClick={() => setMode("write")}>기록 남기기 <span>→</span></button>
@@ -87,7 +101,7 @@ export default function Home() {
             {!saved ? <>
               <button className="back-button" onClick={() => { resetWriter(); setMode("home"); }}>← 홈으로</button>
               <div className="write-heading"><span className="mini-dochi">●</span><div><p>오늘은 어떤가요?</p><h2>하나만 골라도 충분해요.</h2></div></div>
-              <section className="input-section"><label>감정 <small>선택</small></label><div className="emotion-grid">{emotions.map((emotion) => <button key={emotion.label} className={`emotion-chip ${emotion.color} ${selectedEmotion?.label === emotion.label ? "selected" : ""}`} onClick={() => setSelectedEmotion(emotion)}><span>{emotion.face}</span>{emotion.label}</button>)}</div></section>
+              <section className="input-section"><label>감정 <small>선택</small></label><p className="input-hint">지금 가장 가까운 마음 하나를 골라주세요.</p><div className="emotion-grid">{emotions.map((emotion) => <button key={emotion.label} className={`emotion-chip ${emotion.color} ${selectedEmotion?.label === emotion.label ? "selected" : ""}`} onClick={() => setSelectedEmotion(emotion)}><span>{emotion.face}</span>{emotion.label}</button>)}</div></section>
               <section className="input-section"><label>강도 <small>선택</small></label><div className="intensity-row">{[1, 2, 3, 4, 5].map((level) => <button key={level} className={intensity === level ? "selected" : ""} onClick={() => setIntensity(level)}><i style={{ width: `${28 + level * 8}px`, height: `${28 + level * 8}px` }} />{level}</button>)}</div></section>
               <section className="input-section"><label htmlFor="memo">메모 <small>선택</small></label><textarea id="memo" value={memo} onChange={(event) => setMemo(event.target.value)} placeholder="오늘의 한 단어 또는 짧은 문장" maxLength={240} /></section>
               <button className={`primary-button save-button ${!canSave ? "disabled" : ""}`} onClick={saveEntry}>이대로 남기기 <span>→</span></button>
